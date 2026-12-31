@@ -1,0 +1,7 @@
+*.exe
+*.bak
+*.zip
+*.gif
+*.user
+*.log
+node_modules/

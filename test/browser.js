@@ -1,0 +1,30 @@
+// Inject after the inline script in a temporary copy of dist/Opal.html.
+(async function checkStudio(){
+ const check=(v,name)=>{if(!v)throw Error(name)};
+ const results={};
+ HTMLAnchorElement.prototype.click=function(){results[this.download]=fetch(this.href).then(r=>r.text())};
+ if(!ru)$('lang').click();
+ check($('heading').textContent==='Друзья','language');
+ $('sp').click();
+ check($('heading').textContent==='Для тебя','spotify');
+ document.querySelectorAll('.presets button')[2].click();
+ check(!$('effects').checked,'Ink');
+ $('panel').value=83;$('panel').dispatchEvent(new Event('input'));
+ check($('code').value==='OG2-83-24-16-226-0-83-24-84-10-38-18','slider sync');
+ $('code').value='OG2-96-52-23-44-1-83-24-84-10-38-18';$('use').click();
+ check(cfg.panel===83&&$('msg').textContent,'bad style');
+ $('code').value='OG2-79-52-23-44-0-80-41-91-12-52-16';$('use').click();
+ check(cfg.panel===79&&cfg.hue===44,'import');
+ const files=new DataTransfer();
+ files.items.add(new File([Uint8Array.from(atob('R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=='),x=>x.charCodeAt(0))],'test.gif',{type:'image/gif'}));
+ $('pick').files=files.files;
+ await $('pick').onchange({target:$('pick')});
+ check(icon&&current==='Discord'&&!styleCode().includes(icon),'local icon');
+ $('download').click();$('other').click();
+ const css=await results['Opal.theme.css'], js=await results['opal-glass.js'];
+ check(css.includes(icon)&&!js.includes(icon),'icon privacy');
+ check(css.includes('--opal-surface: 0.21;')&&js.includes('--opal-control: 0.48;')&&js.includes('const effects = false;'),'downloads');
+ $('reset').click();check(!icon&&styleCode()==='OG2-75-55-24-253-1-75-55-94-14-68-30','reset');
+ check(document.documentElement.scrollWidth<=innerWidth,'overflow');
+ document.body.textContent='PASS '+innerWidth;
+})().catch(err=>{document.body.textContent='FAIL '+err.message});

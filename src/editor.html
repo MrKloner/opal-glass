@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opal Glass • Studio</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--h:253;--a:hsl(var(--h) 95% 81%);--edge:inset 0 1px 1px #fff7,inset 0 0 0 1px #e4ecff2e,0 12px 30px #03011235}
+body{margin:0;background:#0d0e13;color:#f8f8fc;font:15px/1.45 'Segoe UI',sans-serif}
+button,input{font:inherit;color:inherit;accent-color:var(--a)}
+button{cursor:pointer;background:#ffffff09;border:1px solid #ffffff15;border-radius:12px;padding:10px 15px;font-weight:600}
+button:hover{background:#ffffff18}
+button:focus-visible,input:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+button[aria-pressed=true],button.primary{background:var(--a);color:#110f1b}
+header,section,.row,.track,.dock,nav,.presets{display:flex;align-items:center;gap:12px}
+header,section,footer{max-width:1270px;margin:auto;padding:0 36px}
+header{height:94px;font-weight:650;font-size:21px;letter-spacing:-.7px}
+header small{margin-right:auto;border-left:1px solid #ffffff26;padding-left:14px;color:#acaebb;font-weight:400}
+header button{font-size:13px}
+header a{color:#d8d0ff;text-decoration:none;font-size:14px;letter-spacing:0;margin-right:10px}
+header a:hover{text-decoration:underline}
+.guide{margin:28px 0 0;padding:24px;border:1px solid #ffffff16;border-radius:22px;background:linear-gradient(125deg,#a594ff14,#ffffff03)}
+.guide h2{color:#f4f3ff;font-size:23px;letter-spacing:-.7px;margin:0 0 15px}
+.guide article{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:22px;font-size:14px;line-height:1.55}
+.guide h3{margin:0 0 6px;font-size:17px;color:#fff}
+.guide p{color:#d1d2e2;margin:5px 0 12px}
+.guide a{display:inline-block;margin:4px 14px 0 0}
+@media(max-width:570px){header small{display:none}header a{margin-left:auto;margin-right:0;font-size:13px}header{gap:8px}header button{padding:7px 10px}}
+.logo{width:33px;height:33px;border-radius:50%;background:radial-gradient(circle at 30% 20%,white,transparent 21%),conic-gradient(from 25deg,#afccff,#6758e7,#382568,#eabafc,#abf7ff,#afccff);box-shadow:var(--edge)}
+section{display:grid;grid-template-columns:1fr 333px;align-items:stretch;gap:20px}
+.preview{position:sticky;top:12px;overflow:hidden;border-radius:26px;min-height:560px;align-self:start;height:min(68vh,620px);background:#102231;isolation:isolate;display:grid;place-items:center;padding:75px 6% 60px}
+.sky{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 92% 18%,#f7cfbf 0%,transparent 35%),radial-gradient(ellipse at 70% 35%,#ce7498,transparent 50%),linear-gradient(145deg,#172e67,#7f92cf 47%,#efd3c7 62%,#122438 82%)}
+.sky svg{height:100%;width:100%}
+nav{position:absolute;top:20px;left:50%;transform:translateX(-50%);background:#1213229c;border-radius:30px;padding:4px;gap:3px}
+nav button{font-size:13px;border:0;border-radius:20px;background:none;padding:7px 20px}
+nav button[aria-pressed=true]{background:#ffffff29;color:white;box-shadow:var(--edge)}
+.window{width:100%;max-width:700px;display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:stretch}
+.glass,.dock{border-radius:var(--radius);background:linear-gradient(140deg,#ffffff15,transparent 40%),rgba(8,10,19,var(--p));box-shadow:var(--edge);backdrop-filter:blur(19px) saturate(130%);text-shadow:0 1px 3px #0006}
+.bar{padding:15px 10px;display:flex;flex-direction:column;align-items:center;gap:13px;background-color:rgba(8,10,19,var(--side))}
+.tile,.cover{display:grid;place-items:center;width:40px;height:40px;flex-shrink:0;border-radius:13px;background:linear-gradient(140deg,var(--a),#5c4087);font-size:18px;font-weight:700;box-shadow:inset 0 1px 2px #fff6}
+.tile:first-child{background-size:cover;background-position:center}
+.tile:nth-child(2),.track:nth-child(2) .cover{background:linear-gradient(40deg,#3b264e,#fa9272)}
+.tile:nth-child(3),.track:nth-child(3) .cover{background:linear-gradient(150deg,#8fe6dc,#194d80)}
+.tile:last-child{margin-top:auto;background:#fff2}
+.main{min-width:0;padding:24px 26px 49px}
+h1,h2,p{margin:0}
+h1{font-size:25px;letter-spacing:-.75px}
+.track{border-top:1px solid #fff2;padding:13px 0}
+.track:first-child{margin-top:16px}
+.track small{display:block;color:#eff3ffcd}
+.track i{font-style:normal;margin-left:auto;opacity:.85}
+.dock{background-color:rgba(12,14,24,var(--c));border-radius:50px;justify-content:space-between;padding:15px 23px;margin:-33px 6% 0 12%;grid-column:1/-1;z-index:1;min-width:0}
+.dock b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock span{color:var(--a);white-space:nowrap;font-size:16px;letter-spacing:2px}
+.preview>small{position:absolute;bottom:15px;color:#f1f3ffb0;font-size:12px}
+aside{background:#18191f;padding:23px;border:1px solid #ffffff12;border-radius:24px;min-width:0}
+aside .row{justify-content:space-between}
+h2{font-size:19px;letter-spacing:-.5px}
+.presets{gap:7px;margin:17px 0 20px}
+.presets button{padding:8px 0;flex:1;font-size:14px}
+label{font-size:14px}
+output{color:var(--a);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;margin:7px 0 15px;display:block;height:16px;cursor:pointer}
+input[type=checkbox]{width:18px;height:18px}
+#hue{appearance:none;background:linear-gradient(to right,#ec7878,#d4e186,#8ae9a8,#6bd3d9,#999aff,#e988cf,#ec7878);height:6px;border-radius:6px;margin:15px 0 19px}
+#hue::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border-radius:20px;border:2px solid white;background:var(--a)}
+.iconRow{border-block:1px solid #ffffff15;padding:13px 0;margin:13px 0}
+.iconRow button,#reset{background:none;color:var(--a);font-size:13px;border:none;padding:4px}
+.iconRow button:hover,#reset:hover{text-decoration:underline}
+.export{display:grid;gap:7px}
+footer{padding-block:15px 26px;color:#abaeba;font-size:13px}
+footer a{color:var(--a)}
+#msg{color:var(--a);display:block}
+.share{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.share input{font:14px Consolas,monospace;color:#fafaff;border:1px solid #fff2;background:#ffffff09;padding:8px;border-radius:9px;width:180px}
+.share button{padding:7px 12px;font-size:13px}
+.share input{width:min(310px,100%)}
+summary{color:var(--a);font-weight:600;cursor:pointer;font-size:14px;padding-block:11px}
+details{border-top:1px solid #fff1;margin-top:12px}
+.chat .track{border:0;background:rgba(9,12,25,var(--message));padding:10px;border-radius:13px;margin:6px 0}
+.chat .dock{background-color:rgba(12,14,24,var(--input))}
+.music{grid-template-columns:1fr minmax(140px,30%);max-width:740px}
+.music .main{padding:22px 18px 55px}
+.music .bar{grid-area:1/2;padding:14px;align-items:stretch;gap:8px;background-color:rgba(8,10,19,var(--p))}
+.music #rows{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.album{font-size:13px;min-width:0}
+.album b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:10px}
+.album small{color:#eef0ffcb}
+.art{aspect-ratio:1;border-radius:var(--art);box-shadow:0 6px 16px #03061a50;outline:1px solid rgba(255,255,255,var(--edgeAlpha));outline-offset:-1px;background:radial-gradient(circle at 54% 40%,#ffe4a3 0 12%,transparent 13%),linear-gradient(164deg,transparent 58%,#412f5c 59% 68%,#180f2b 69%),linear-gradient(32deg,#ff9941,#ef5c8c 51%,#533a92)}
+.album:nth-child(2) .art{background:repeating-radial-gradient(ellipse at 15% 34%,#131931 0 6%,#6ce0db 7% 9%,#678bd3 10% 12%)}
+.album:nth-child(3) .art{background:radial-gradient(ellipse at 40% 40%,#fff5cd,transparent 35%),conic-gradient(from 25deg,#b79df3,#5d4bac,#e881c0,#ffd5bd,#b79df3)}
+.album:hover .art{box-shadow:0 9px 22px #04051966,0 0 18px hsl(var(--h) 85% 78% / .22)}
+.bio{padding:10px;margin-top:4px;background:rgba(12,15,28,var(--info));border-radius:calc(var(--art) + 4px);box-shadow:inset 0 1px 1px #ffffff38;font-size:12px}
+.bio small{display:block;margin-top:6px}
+.music .bar .art{border-radius:50%;box-shadow:0 0 23px #ff779b88,0 0 0 1px #fff8;outline:2px dotted #ffd3ee;outline-offset:4px;margin:6px;position:relative}
+.music .bar .art::after{content:"";position:absolute;inset:47%;border-radius:50%;background:#151525;box-shadow:0 0 0 1px #fffa}
+.chat .track:first-child .cover{box-shadow:0 0 0 2px var(--a),0 0 16px var(--a)}
+.music .dock{margin-inline:8%}
+[hidden]{display:none!important}
+@media(max-width:900px){section{grid-template-columns:1fr}header,section,footer{padding-inline:15px}header{height:70px}.preview{min-height:400px;padding:72px 4% 55px}.main{padding:17px 15px 40px}.window{grid-template-columns:53px 1fr}.dock{margin-inline:4%}.track{padding:9px 0}.track i{display:none}.track b{font-size:14px}header small{font-size:14px}}
+@media(max-width:900px){.preview{position:relative;top:0;height:auto}}
+@media(max-width:650px){.music{grid-template-columns:1fr}.music .bar{display:none}.album{font-size:11px}.music .main{padding:14px 12px 40px}}
+@media(max-width:450px){.bar{display:none}.window{grid-template-columns:1fr}.dock{font-size:13px}header{font-size:18px}.share input{width:100%}}
+</style>
+<header><div class="logo"></div>Opal Glass <small>Studio</small><a href="#install" data-i="Installation|Установка"></a><button id="lang">RU</button></header>
+<section>
+<div class="preview">
+<div class="sky"><svg viewBox="0 0 850 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="mount" x2="0.85" y2="1"><stop stop-color="#7771c1"/><stop offset="1" stop-color="#27376f"/></linearGradient><linearGradient id="lake" x2="0" y2="1"><stop stop-color="#3b6773"/><stop offset="1" stop-color="#102035"/></linearGradient></defs>
+<circle cx="650" cy="147" r="73" fill="#ffebce"/>
+<path fill="url(#mount)" d="M0 130L42 174 72 160 167 241 216 218 398 359 484 310 588 335 747 215 765 228 850 138V600H0Z"/>
+<path fill="#29386a" d="M0 221L145 313 190 300 318 390 443 423 612 361 697 363 850 275V600H0Z"/>
+<path fill="url(#lake)" d="M0 424H850V600H0Z"/><path fill="#11253d" d="M0 319L94 365 187 377 303 447 0 498Z"/><path fill="#142140" d="M850 318L735 382 682 389 594 435 850 458Z"/>
+<path fill="#ffb5af33" d="M553 435h84l-45 8 105 3-99 12 141 17-103 6-190-8 39-12-55-3Z"/>
+</svg></div>
+<nav><button id="dc">Discord</button><button id="sp">Spotify</button></nav>
+<div class="window"><div class="bar glass" id="servers"><div class="tile" id="home">✧</div><div class="tile">M</div><div class="tile">S</div><div class="tile">+</div></div>
+<div class="bar glass" id="playing" hidden><div class="art"></div><b>Night Walk</b><small>Aster</small><div class="bio"><b data-i="About the artist|Об исполнителе"></b><small>Aster · Dream pop</small></div></div>
+<div class="main glass"><h1 id="heading"></h1><div id="rows"></div></div>
+<div class="dock"><b id="track"></b><span id="controls"></span></div></div>
+<small data-i="Illustration · actual blur depends on Windows|Пример · размытие зависит от Windows"></small>
+</div>
+<aside>
+<div class="row"><h2 data-i="Appearance|Оформление"></h2><button id="reset" data-i="Reset|Сбросить"></button></div>
+<div class="presets"><button>Opal</button><button>Arctic</button><button>Ink</button></div>
+<div id="sliders"></div>
+<label class="row"><span data-i="Lens effects|Эффект линзы"></span><input id="effects" type="checkbox"></label>
+<details id="more"><summary id="advanced"></summary><div id="discordFields"></div><div id="spotifyFields"></div></details>
+<div id="iconRow" class="row iconRow"><label data-i="Discord icon|Иконка Discord"></label><input hidden type="file" id="pick" accept="image/gif,image/webp,image/png,image/jpeg"><button id="icon"></button></div>
+<div class="export"><button class="primary" id="download"></button><button id="other"></button></div>
+</aside>
+</section>
+<footer><div class="share"><label for="code" data-i="Style code|Код стиля"></label><input id="code" spellcheck="false" maxlength="24"><button id="copy" data-i="Copy|Копировать"></button><button id="use" data-i="Apply code|Применить код"></button></div><span id="msg" role="status"></span><span data-i="Only the Discord file includes your icon. Style codes contain settings only.|Иконка попадёт только в файл Discord. В коде стиля только настройки."></span> · <a id="instructions" href="https://github.com/MrKloner/opal-glass#installation" data-i="Installation|Установка"></a></footer>
+<footer id="install">
+<div class="guide"><h2 data-i="Take Opal to your desktop|Установить Opal на компьютер"></h2>
+<article>
+<div><h3>Spotify</h3><p data-i="Download the JS file. Put it in Spicetify’s Extensions folder and run spicetify config extensions opal-glass.js followed by spicetify apply. The Waves button controls the record, glow and transitions.|Скачай JS в папку Extensions у Spicetify. Выполни spicetify config extensions opal-glass.js и затем spicetify apply. В меню волн можно настроить пластинку, свечение и переходы."></p><a href="https://github.com/MrKloner/opal-spicetify">Opal for Spicetify ↗</a></div>
+<div><h3>Discord</h3><p data-i="Save the .theme.css file in your BetterDiscord or Vencord themes folder and enable it. The optional Vencord plugin adds the Home editor, automatic avatar colors and music controls.|Сохрани .theme.css в папку тем BetterDiscord или Vencord и включи тему. Дополнительный плагин Vencord даёт редактор Home, подсветку в цвет аватара и плеер."></p><a href="https://github.com/MrKloner/opal-discord">Opal for Discord ↗</a></div>
+<div><h3 data-i="About the glass|О прозрачности"></h3><p data-i="These are interactive illustrations. Actual window transparency depends on your client and Windows settings. See the project for native glass, live audio and credits.|Здесь показаны интерактивные макеты. Прозрачность окна зависит от клиента и настроек Windows. Подробности про стекло, реакцию на звук и авторство есть в проекте."></p><a href="https://github.com/MrKloner/opal-glass">GitHub ↗</a></div>
+</article></div></footer>
+<script>
+/*RENDER*/
+const source=/*SOURCE*/;
+const $=id=>document.getElementById(id);
+let ru=navigator.language.startsWith('ru'), current='Discord', cfg={...presets.Opal}, icon='';
+const tr=s=>s.split('|')[+ru];
+const fields={panel:['Panel transparency|Прозрачность фона',95,'%'],control:['Control transparency|Прозрачность элементов',95,'%'],radius:['Corner radius|Скругление',36,' px'],hue:['Accent hue|Цвет бликов',360,'°']};
+const discordFields={side:['Sidebar transparency|Прозрачность панели',95,'%'],input:['Message box transparency|Прозрачность ввода',95,'%'],message:['Chat bubble transparency|Прозрачность сообщений',95,'%']};
+const spotifyFields={art:['Artwork radius|Скругление обложек',28,' px'],info:['Info card transparency|Прозрачность карточек',95,'%'],edge:['Artwork rim|Блик по краю обложки',80,'%']};
+const extra=Object.keys({...discordFields,...spotifyFields});
+function styleCode(){return ['OG2',cfg.panel,cfg.control,cfg.radius,cfg.hue,+cfg.effects,...extra.map(k=>cfg[k])].join('-')}
+$('code').maxLength=46;
+$('copy').onclick=async()=>{
+ $('code').value=styleCode();$('code').select();
+ try{await navigator.clipboard.writeText(styleCode());$('msg').textContent=tr('Style code copied.|Код стиля скопирован.')}
+ catch{$('msg').textContent=tr('Press Ctrl+C to copy.|Нажми Ctrl+C для копирования.')}
+};
+$('use').onclick=()=>{
+ const match=/^OG2-(\d{1,2})-(\d{1,2})-(\d{1,2})-(\d{1,3})-([01])((?:-\d{1,2}){6})$/i.exec($('code').value.trim());
+ try{
+  if(!match)throw Error();
+  const next={panel:+match[1],control:+match[2],radius:+match[3],hue:+match[4],effects:match[5]==='1'};
+  const values=match[6].slice(1).split('-').map(Number);
+  extra.forEach((k,i)=>next[k]=values[i]);
+  renderOpal(source,next);cfg=next;update();
+ }catch{$('msg').textContent=tr('Invalid style code.|Проверь код стиля.')}
+};
+$('code').onkeydown=e=>{if(e.key==='Enter')$('use').click()};
+const allFields={...fields,...discordFields,...spotifyFields};
+for(const [k,[name,max]] of Object.entries(allFields)){
+  $(k in fields?'sliders':k in discordFields?'discordFields':'spotifyFields').insertAdjacentHTML('beforeend','<label class="row" for="'+k+'"><span data-i="'+name+'"></span><output id="'+k+'Out"></output></label><input type="range" min="0" max="'+max+'" id="'+k+'">');
+  $(k).oninput=()=>{
+   if(k==='panel'&&cfg.side===cfg.panel)cfg.side=+$(k).value;
+   if(k==='control'&&cfg.input===cfg.control)cfg.input=+$(k).value;
+   cfg[k]=+$(k).value;update()
+  };
+}
+function update(){
+  const root=document.documentElement.style;
+  root.setProperty('--h',cfg.hue);root.setProperty('--radius',cfg.radius+'px');
+  root.setProperty('--p',1-cfg.panel/100);root.setProperty('--c',1-cfg.control/100);
+  for(const k of ['side','input','message','info'])root.setProperty('--'+k,1-cfg[k]/100);
+  root.setProperty('--edgeAlpha',cfg.edge/100);root.setProperty('--art',cfg.art+'px');
+  for(const [k,[,,unit]] of Object.entries(allFields)){$(k).value=cfg[k];$(k+'Out').textContent=cfg[k]+unit}
+  $('effects').checked=cfg.effects;
+  $('code').value=styleCode();
+  document.querySelector('.dock').style.backdropFilter=cfg.effects?'blur(18px) saturate(150%)':'none';
+  document.querySelectorAll('.presets button').forEach(b=>b.setAttribute('aria-pressed',Object.keys(cfg).every(k=>cfg[k]===presets[b.textContent][k])));
+  $('msg').textContent='';
+}
+function view(){
+  const dc=current==='Discord';
+  $('dc').setAttribute('aria-pressed',dc);$('sp').setAttribute('aria-pressed',!dc);
+  $('lang').textContent=ru?'EN':'RU';document.documentElement.lang=ru?'ru':'en';
+  document.querySelectorAll('[data-i]').forEach(n=>n.textContent=tr(n.dataset.i));
+  $('heading').textContent=dc?tr('Friends|Друзья'):tr('On repeat|На повторе');
+  const data=dc?[['Mira','Online|В сети'],['Noah','Drawing|Рисует'],['Iris','Listening to music|Слушает музыку']]:[['Night Walk','Aster'],['Stargazing','The Coast'],['Soft Focus','Lilac']];
+  $('rows').innerHTML=data.map(([a,b],i)=>'<div class="track"><div class="cover">'+(dc?a[0]:'♫')+'</div><div><b>'+a+'</b><small>'+(dc?tr(b):b)+'</small></div><i>'+(dc?'•••':['2:41','3:09','4:26'][i])+'</i></div>').join('');
+  $('track').textContent=dc?tr('Luna  ·  Online|Luna  ·  В сети'):'Night Walk  ·  Aster';
+  $('controls').textContent=dc?'◉  ＋  ⚙':'◀  ❚❚  ▶';
+  const chat=dc&&$('more').open;
+  document.querySelector('.window').className='window'+(dc?(chat?' chat':''):' music');
+  $('servers').hidden=$('discordFields').hidden=$('iconRow').hidden=!dc;
+  $('playing').hidden=$('spotifyFields').hidden=dc;
+  $('advanced').textContent=tr('Fine-tune |Настроить ')+current;
+  if(chat){
+    $('heading').textContent='# '+tr('lounge|общение');
+    const lines=ru?['Какой трек играет?','Night Walk от Aster','Добавлю в плейлист!']:['What’s playing?','Night Walk by Aster','Saving it to my playlist!'];
+    document.querySelectorAll('.track small').forEach((el,i)=>el.textContent=lines[i]);
+    $('track').textContent=tr('Message #lounge|Написать в #общение');
+    $('controls').textContent='＋  ☺';
+  }
+  if(!dc){
+    $('heading').textContent=tr('Made for you|Для тебя');
+    $('rows').innerHTML=data.map(([a,b])=>'<div class="album"><div class="art"></div><b>'+a+'</b><small>'+b+'</small></div>').join('');
+  }
+  $('home').style.backgroundImage=dc&&icon?'url("'+icon+'")':'';
+  $('home').textContent=dc&&icon?'':dc?'✧':'♫';
+  $('icon').textContent=icon?tr('Remove|Убрать'):tr('Choose GIF|Выбрать GIF');
+  $('download').textContent=tr('Download for |Скачать для ')+current;
+  $('other').textContent=tr('Download for |Скачать для ')+(dc?'Spotify':'Discord');
+  $('instructions').hash=ru?'ru':'installation';
+  update();
+}
+$('lang').onclick=()=>{ru=!ru;view()};
+$('more').ontoggle=view;
+$('dc').onclick=()=>{current='Discord';view()};$('sp').onclick=()=>{current='Spotify';view()};
+$('reset').onclick=()=>{cfg={...presets.Opal};icon='';view()};
+$('effects').onchange=()=>{cfg.effects=$('effects').checked;update()};
+document.querySelectorAll('.presets button').forEach(b=>b.onclick=()=>{cfg={...presets[b.textContent]};update()});
+$('icon').onclick=()=>{if(icon){icon='';view()}else $('pick').click()};
+$('pick').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;e.target.value='';
+ try{
+  if(file.size>3*1024*1024)throw Error();
+  const url=await new Promise((ok,no)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=no;reader.readAsDataURL(file)});
+  renderOpal(source,cfg,url);
+  const img=new Image();img.src=url;await img.decode();
+  icon=url;current='Discord';view();
+ }catch{$('msg').textContent=tr('Choose a valid GIF, PNG, JPG or WebP under 3 MB.|Выбери GIF, PNG, JPG или WebP до 3 МБ.')}
+};
+function download(dc){
+ const file=dc?'Opal.theme.css':'opal-glass.js',a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([renderOpal(source,cfg,icon)[file]],{type:'application/octet-stream'}));
+ a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ $('msg').textContent=tr('Exported |Сохранено ')+file;
+}
+$('download').onclick=()=>download(current==='Discord');
+$('other').onclick=()=>download(current!=='Discord');
+view();
+</script>
+</html>

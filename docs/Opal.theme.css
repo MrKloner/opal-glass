@@ -1,0 +1,144 @@
+/**
+ * @name Opal Glass
+ * @author MrKloner
+ * @version 0.2.0
+ * @source https://github.com/MrKloner/opal-discord
+ * @description Glass panels for Vencord, built on Translucence by CapnKitten.
+ */
+@import url("https://capnkitten.github.io/BetterDiscord/Themes/Translucence/css/source.css");
+:root {
+  --opal-surface: 0.25;
+  --opal-control: 0.45;
+  --opal-radius: 24px;
+  --opal-hue: 253;
+  --opal-side: 0.25;
+  --opal-input: 0.45;
+  --opal-message: 0.06;
+  --opal-art: 14px;
+  --opal-info: 0.32;
+  --opal-edge: 0.3;
+}
+/* Opal Glass · Discord / Vencord. The window supplies the blurred desktop. */
+:root {
+ --app-bg: radial-gradient(ellipse at 2% 0%, hsl(var(--opal-hue) 65% 72% / .12), transparent 46%), radial-gradient(ellipse at 90% 95%, #81ceef15, transparent 56%), linear-gradient(115deg,#0d0f180d,#080c1614) !important;
+ --app-blur: 0px !important;
+ --app-margin: 11px !important;
+ --app-radius: var(--opal-radius) !important;
+ --main-rgb: 8,10,19 !important;
+ --main-content-opacity: var(--opal-surface) !important;
+ --sidebar-opacity: var(--opal-side) !important;
+ --accent-hue: var(--opal-hue) !important;
+ --accent-lightness: 82% !important;
+ --accent-saturation: 97% !important;
+ --card-color: #e7f2ff0f !important;
+ --card-color-hover: #edf3ff20 !important;
+ --card-color-select: #cfbcff33 !important;
+ --card-radius: 18px !important;
+ --message-color: rgba(9,12,25,var(--opal-message)) !important;
+ --message-color-hover: color-mix(in srgb, var(--message-color), white 6%) !important;
+ --message-radius: 16px !important;
+ --popout-color: #101320b8 !important;
+ --popout-blur: 20px !important;
+ --opal-rim: inset 0 1px 1px #ffffff75,inset 1px 0 1px #daecff32,inset -1px -1px 1px #dcefff3d,inset 0 0 0 3px #ffffff05,0 6px 20px #02061729;
+ --opal-panel:linear-gradient(132deg,#f6f9ff12,transparent 36%,transparent 77%,#d1eaff0b);
+ --opal-lens: radial-gradient(ellipse 180px 45px at 22% 0%,#ffffff22,transparent),linear-gradient(168deg,#ffffff12,transparent 58%),rgba(12,14,24,var(--opal-control));
+ --opal-gap:clamp(7px, .7vw, 11px);
+}
+html,body,#app-mount [class^="bg_"],#app-mount [class^="app_"],
+#app-mount [class^="layers_"],#app-mount [class^="layer_"] {background-color:transparent!important}
+#app-mount {background:var(--app-bg)!important}
+#app-mount [class^="layers_"] {box-shadow:none!important}
+/* The page wrapper sits behind the rounded chat. Only the chat owns the rim. */
+#app-mount [class^="sidebar_"] ~ [class^="page_"],
+#app-mount [class^="page_"]:has(> [class^="chat_"]) {
+ border:0!important;
+ box-shadow:none!important;
+ background:transparent!important;
+}
+#app-mount [class^="chat_"] {overflow:clip!important}
+#app-mount :is(:is(.sidebar_pog62O,[class^="sidebar_"]:has(> [class^="sidebarList_"])),[class^="chat_"],[class^="noChannel_"],[class^="applicationStore_"]) {
+ border:0!important;
+ border-radius:var(--app-radius)!important;
+ background-image:var(--opal-panel)!important;
+ box-shadow:var(--opal-rim)!important;
+}
+#app-mount :is(.sidebar_pog62O,[class^="sidebar_"]:has(> [class^="sidebarList_"])) {margin-inline-end:var(--opal-gap)}
+#app-mount [class^="container_"]:has(> [class^="tabBody_"]) {
+ background:transparent!important;
+ box-shadow:none!important;
+ gap:var(--opal-gap);
+}
+#app-mount [class^="container_"]:has(> [class^="tabBody_"]) > section {
+ background:var(--opal-lens)!important;
+ border:0!important;
+ border-radius:32px!important;
+ box-shadow:var(--opal-rim)!important;
+}
+#app-mount [class^="tabBody_"] {gap:var(--opal-gap)}
+#app-mount [class^="tabBody_"] > :is([class*="peopleColumn_"],[class*="nowPlayingColumn_"]) {
+ border-radius:var(--app-radius)!important;
+ background:var(--opal-panel),var(--main-content-color)!important;
+ box-shadow:var(--opal-rim)!important;
+ border:none!important;
+}
+#app-mount [class*="nowPlayingColumn_"] [class^="scroller_"] {border:none!important}
+#app-mount :is([class^="itemCard_"],[class^="panels_"],[class^="channelTextArea_"],[class^="searchBarComponent_"]) {
+ background:var(--opal-lens)!important;
+ box-shadow:var(--opal-rim)!important;
+ backdrop-filter:blur(16px) saturate(145%);
+ border-radius:20px!important;
+}
+#app-mount [class^="actionButton_"] {
+ background:linear-gradient(145deg,#f6faff1a,#cbd5ff08)!important;
+ box-shadow:inset 0 1px 1px #ffffff47,inset 0 0 0 1px #fff1;
+}
+#app-mount [class^="peopleListItem_"] {
+ border:0!important;
+ border-radius:18px!important;
+ margin:0 16px!important;
+ padding:0 14px!important;
+ transition:background-color .16s,box-shadow .16s;
+}
+#app-mount [class^="peopleListItem_"]:hover,#app-mount [class^="side_"] [aria-selected="true"],
+#app-mount [class^="link_"][class*="selected_"] {
+ background:var(--opal-panel),#dce3ff12!important;
+ box-shadow:inset 0 1px 1px #ffffff50,inset 0 0 0 1px #fff1!important;
+}
+#app-mount [class^="messageContent_"] {color:#f5f7ff;text-shadow:0 1px 3px #000b}
+#app-mount [class^="panels_"] {background-color:rgba(16,18,28,var(--opal-control))!important}
+#app-mount [class*="colorStreamerMode_"] {
+ margin-bottom:var(--opal-gap);
+ background:linear-gradient(110deg,#35286d99,#1d274ba3)!important;
+ border-radius:18px!important;
+ box-shadow:var(--opal-rim)!important;
+}
+@media (max-width:1050px) { :root {--app-margin:7px!important} }
+#app-mount [class^="channelTextArea_"] {
+ background:linear-gradient(160deg,#ffffff12,transparent 58%),rgba(12,14,24,var(--opal-input))!important;
+ transition:box-shadow .16s ease;
+}
+#app-mount [class^="channelTextArea_"]:focus-within,
+#app-mount [class^="searchBarComponent_"]:focus-within {
+ box-shadow:var(--opal-rim),inset 0 0 0 1px hsl(var(--opal-hue) 95% 82% / .62)!important;
+}
+#app-mount [class^="link_"][class*="selected_"] {
+ background:linear-gradient(100deg,hsl(var(--opal-hue) 95% 80% / .21),#ffffff08)!important;
+}
+#app-mount [class^="message_"]:is([class*="mentioned_"],[class*="replying_"]) {
+ border-radius:var(--message-radius);
+}
+@media (prefers-reduced-motion:reduce) {
+ #app-mount :is([class^="peopleListItem_"],[class^="channelTextArea_"]) {transition:none!important}
+}
+/* Keep the top pixel in the draggable caption, clear of the nav and window buttons. */
+@media (display-mode: browser), (display-mode: standalone) {
+  #app-mount::after {
+    content:"";
+    position:fixed;
+    inset:0 218px auto 85px;
+    height:5px;
+    z-index:2147483646;
+    -webkit-app-region:drag;
+    app-region:drag;
+  }
+}
